@@ -1,0 +1,448 @@
+% Autor szablonu: dr Roman Czapla
+% Kompilacja: pdfLaTeX (dwukrotnie, aby zaktualizować spis treści).
+% Wymagane logo uczelni: images/logo.png (ścieżka względem pliku głównego).
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish,provide=*]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{xcolor,graphicx,tabularx,booktabs,array,enumitem,fancyhdr,titlesec}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\UrlBreaks}{\do\/\do\_\do\.\do\-}
+\definecolor{accent}{HTML}{344B59}
+\definecolor{hintcolor}{HTML}{58636A}
+\hypersetup{pdfauthor={},pdftitle={Projekt inżynierski - Raport z realizacji projektu}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection.}{0.5em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Projekt inżynierski}
+\fancyhead[R]{\small Raport z realizacji projektu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Podpowiedzi są widoczne podczas wypełniania szablonu.
+% Przed oddaniem: uzupełnij pola, zastąp przykłady własną treścią
+% i zmień poniższy przełącznik na \podpowiedzifalse.
+\newif\ifpodpowiedzi
+%\podpowiedzitrue
+\podpowiedzifalse
+\newcommand{\podpowiedz}[1]{\ifpodpowiedzi\par\begingroup\small\color{hintcolor}\textit{Wskazówka: #1}\par\endgroup\fi}
+\newcommand{\pole}[1]{\textnormal{[#1]}}
+% Znacznik miejsc do sprawdzenia przez zespół - przed oddaniem wyszukaj "\dopotw" i usuń wszystkie wystąpienia.
+\newcommand{\dopotw}[1]{\textcolor{red}{\textbf{[DO POTWIERDZENIA: #1]}}}
+% Numer rysunku zgodny z numerem w tabeli załączników (pkt 1.7): \rysnr{16} daje "Rysunek 16".
+\newcommand{\rysnr}[1]{\setcounter{figure}{\numexpr#1-1\relax}}
+
+% Dane dokumentu - uzupełnij w jednym miejscu.
+% Ścieżkę logo można zmienić poniżej.
+\newcommand{\pliklogo}{images/logo.png}
+\newcommand{\logouczelni}{%
+  \includegraphics[width=0.8\textwidth,height=40mm,keepaspectratio]{\pliklogo}%
+}
+\newcommand{\tytulprojektu}{Asystent bezpieczeństwa do monitorowania i~wykrywania anomalii w~środowisku chmurowym}
+\newcommand{\rokakademicki}{{2026/2027}}
+\newcommand{\semestrprojektu}{{zimowy}}
+\newcommand{\numerRaportu}{{2}}
+\newcommand{\okresOd}{{21.11.2026}}
+\newcommand{\okresDo}{{04.12.2026}}
+\newcommand{\datadokumentu}{{04.12.2026}}
+\newcommand{\wersjadokumentu}{{1.0}}
+\newcommand{\studentA}{{Karolina Graf}}
+\newcommand{\studentB}{{Yuliia Lesyk}}
+\newcommand{\studentC}{{Mylana Herasymenko}}
+\newcommand{\albumA}{{171182}}
+\newcommand{\albumB}{{168814}}
+\newcommand{\albumC}{{168844}}
+\newcommand{\prowadzacyA}{{dr Beata Krzaczek}}
+\newcommand{\prowadzacyB}{{mgr Patryk Mazurek}}
+% Adresy repozytoriów
+\newcommand{\repokod}{https://github.com/hakalochka/Projekt-Inzynierski}
+\newcommand{\repodok}{https://github.com/ytkodoshik/projekt_in-ynierski}
+\newcommand{\zalaczniki}{https://github.com/ytkodoshik/projekt_in-ynierski/tree/main/Szablony_2026}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\large Uniwersytet Komisji Edukacji Narodowej w Krakowie\par}
+{\normalsize Instytut Bezpieczeństwa i Informatyki\par}
+\vspace{8mm}
+\logouczelni\par
+\vspace{10mm}
+{\Large\bfseries\color{accent} PROJEKT INŻYNIERSKI\par}
+\vspace{3mm}
+{\large Raport z realizacji projektu\par}
+\vspace{3mm}
+Raport nr \numerRaportu\par
+Okres: \okresOd{} - \okresDo\par
+\vspace{13mm}
+{\LARGE\bfseries\tytulprojektu\par}
+\vspace{13mm}
+{\small ZESPÓŁ PROJEKTOWY\par}
+\vspace{3mm}
+\begin{tabular}{ll}
+\studentA & Nr albumu: \albumA\\
+\studentB & Nr albumu: \albumB\\
+\studentC & Nr albumu: \albumC
+\end{tabular}
+\vspace{9mm}
+
+{\small PROWADZĄCY ZAJĘCIA PROJEKTOWE\par}
+\vspace{3mm}
+\prowadzacyA\par
+\prowadzacyB\par
+\vfill
+Rok akademicki: \rokakademicki\quad Semestr: \semestrprojektu\par
+Data dokumentu: \datadokumentu\quad Wersja: \wersjadokumentu\par
+\vspace{6mm}
+Kraków\par
+
+\end{titlepage}
+
+\tableofcontents
+\podpowiedz{Przygotuj jeden wspólny raport zespołu za okres między poprzednim a bieżącym spotkaniem. Pierwszy raport jest wymagany na trzecie spotkanie i obejmuje prace między drugim a trzecim spotkaniem. Opisuj wyłącznie prace z podanego okresu, rozróżniając zadania zakończone i będące w toku. Uzupełnij pola, usuń przykłady i wyłącz podpowiedzi przed oddaniem.}
+
+
+\sloppy
+\section{Postępy prac nad projektem}
+\subsection{Zespół projektowy}
+\begin{tabularx}{\textwidth}{@{}Y p{0.22\textwidth} Y@{}}
+\toprule
+Imię i nazwisko & Numer albumu & E-mail\\
+\midrule
+\studentA & \albumA & {s171182@student.uken.krakow.pl}\\
+\studentB & \albumB & {s168814@student.uken.krakow.pl}\\
+\studentC & \albumC & {s168844@student.uken.krakow.pl}\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Zestawienie zadań}
+W okresie sprawozdawczym oceniono modele uczenia maszynowego wytrenowane na zbiorze CICIDS2017 i~porównano je z~modelem nienadzorowanym. Przeprowadzono test wykonalności, czyli sprawdzono, czy model z~CICIDS2017 rozpozna atak w~ruchu z~naszego środowiska AWS. Ponieważ test wypadł negatywnie, przygotowano drugi zbiór danych (alerty Wazuh ze zbioru AIT Alert Data Set) i~wytrenowano na nim nowe modele. Powstały też panel wizualizacji alertów oraz reguły wykrywania przeniesione z~formatu Sigma.
+
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth} Y p{0.15\textwidth} p{0.08\textwidth}@{}}
+\toprule
+Osoba & Zadanie & Stan & Opis\\
+\midrule
+\studentA & Ocena modeli Random Forest na zbiorze testowym CICIDS2017 & zakończone & \ref{zadanie-ocena}\\
+\studentA & Model nienadzorowany Isolation Forest i~porównanie z~Random Forest (CICIDS2017) & zakończone & \ref{zadanie-if}\\
+\studentC & Test wykonalności: przechwycenie ruchu (\texttt{tcpdump}) podczas skanowania \texttt{nmap}, konwersja \texttt{cicflowmeter}, porównanie cech z~CICIDS2017 i~test modelu binarnego na pozyskanych danych & zakończone & \ref{zadanie-wykonalnosc}\\
+\studentC & Pozyskanie, oczyszczenie i~podział zbioru AIT Alert Data Set (AIT-ADS) & zakończone & \ref{zadanie-ait-dane}\\
+\studentA & Trenowanie i~zapisanie modeli Random Forest (binarny i~wieloklasowy) oraz Isolation Forest na AIT-ADS & zakończone & \ref{zadanie-ait-modele}\\
+\studentA & Ocena modeli na zbiorze testowym AIT-ADS & zakończone & \ref{zadanie-ait-ocena}\\
+\studentB & Wybór i~przeniesienie reguł Sigma (brute force SSH, skanowanie portów) do formatu reguł Wazuh & zakończone & \ref{zadanie-sigma}\\
+\studentB & Budowa panelu graficznego do wizualizacji alertów & zakończone & \ref{zadanie-panel}\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\subsection{Opis wykonanych prac}
+
+%------------------------------------------------------------
+\subsubsection{\studentA: Ocena modeli Random Forest na zbiorze CICIDS2017}\label{zadanie-ocena}
+\textbf{Cel i zakres:} Sprawdzenie skuteczności modeli wytrenowanych w~poprzednim okresie (klasyfikacja binarna i~wieloklasowa) na zbiorze testowym, którego modele nie widziały podczas uczenia.\par
+\textbf{Wykonane prace:}
+\begin{itemize}
+\item Dla modelu binarnego wyznaczono macierz pomyłek oraz miary: precision, recall (odsetek wykrytych ataków), F1, odsetek fałszywych alarmów (FPR) i~ROC AUC (rys.~\ref{fig:cicids-cm}, \ref{fig:cicids-porownanie}).
+\item Dla modelu wieloklasowego przygotowano znormalizowaną macierz pomyłek, która pokazuje skuteczność dla każdego typu ataku osobno (rys.~\ref{fig:cicids-multi}).
+\item Przeanalizowano ważność cech modelu binarnego (rys.~\ref{fig:cicids-cechy}).
+\end{itemize}
+\textbf{Rezultat i weryfikacja:} Zbiór testowy liczy 504\,160 przepływów (419\,012 normalnych i~85\,148 ataków). Model binarny pomylił się 499 razy: 350 przepływów normalnych uznał za atak, a~149 ataków przepuścił. Daje to precision 0,996, recall 0,998, F1 0,997, FPR 0,08\% i~ROC AUC bliskie 1. Model wieloklasowy rozpoznaje niemal bezbłędnie ataki DDoS, DoS (GoldenEye, Hulk, Slowhttptest, slowloris), FTP-Patator, SSH-Patator, PortScan i~Infiltration, a~Bot w~95\%. Słabo radzi sobie z~klasami, które mają bardzo mało przykładów albo są do siebie podobne: Heartbleed (0,50), Web Attack - Brute Force (0,78), XSS (0,40, w~54\% mylony z~Brute Force) i~SQL Injection (0,25). Potwierdza to problem rzadkich klas zgłoszony w~raporcie nr~1. Najważniejsze cechy modelu binarnego to długości pakietów (\texttt{Max Packet Length}, \texttt{Packet Length Std}, \texttt{Average Packet Size}, \texttt{Packet Length Variance}) oraz port docelowy.\par
+\textbf{Materiały potwierdzające:} rys.~4--7.
+
+%------------------------------------------------------------
+\subsubsection{\studentA: Model Isolation Forest i~porównanie z~Random Forest}\label{zadanie-if}
+\textbf{Cel i zakres:} Sprawdzenie podejścia nienadzorowanego, które uczy się tylko „normalnego” ruchu i~nie potrzebuje etykiet ataków. Takie podejście mogłoby wykrywać ataki nieznane wcześniej.\par
+\textbf{Wykonane prace:} Wytrenowano model \texttt{IsolationForest} (scikit-learn) na cechach CICIDS2017 i~porównano jego wyniki z~modelem Random Forest na tym samym zbiorze testowym (rys.~\ref{fig:cicids-cm}, \ref{fig:cicids-porownanie}).\par
+\textbf{Rezultat i weryfikacja:} Isolation Forest wykrył 40\,870 z~85\,148 ataków (recall 0,48) przy 44\,128 fałszywych alarmach (FPR 10,5\%, precision 0,48, F1 0,48, ROC AUC ok.~0,74). Random Forest jest w~każdej mierze wyraźnie lepszy. Jako model główny pozostaje więc Random Forest, a~Isolation Forest służy jako punkt odniesienia.\par
+\textbf{Materiały potwierdzające:} rys.~4 i~5.
+
+%------------------------------------------------------------
+\subsubsection{\studentC: Test wykonalności - ruch z~AWS a~model CICIDS2017}\label{zadanie-wykonalnosc}
+\textbf{Cel i zakres:} Sprawdzenie założenia z~raportu nr~1, że model nauczony na CICIDS2017 rozpozna atak w~ruchu przechwyconym w~naszym środowisku, jeśli policzymy dla tego ruchu te same cechy przepływów.\par
+\textbf{Wykonane prace:}
+\begin{itemize}
+\item Na instancji monitorowanej przechwycono ruch narzędziem \texttt{tcpdump} podczas skanowania portów narzędziem \texttt{nmap}, wykonanego z~serwera SIEM w~obrębie sieci VPC projektu (rys.~\ref{fig:tcpdump}). Osobno przechwycono ruch normalny.
+\item Pliki \texttt{.pcap} zamieniono na przepływy pakietem \texttt{cicflowmeter} (implementacja w~Pythonie) i~dopasowano nazwy kolumn do cech CICIDS2017.
+\item Porównano rozkłady cech przechwyconego ruchu z~cechami zbioru CICIDS2017.
+\item Wytrenowany model binarny Random Forest uruchomiono na pozyskanych danych: cechy przeskalowano zapisanym skalerem i~policzono, jaki odsetek przepływów model uznaje za atak.
+\end{itemize}
+\textbf{Rezultat i weryfikacja:} Model, który na zbiorze testowym CICIDS2017 wykrywa skanowanie portów niemal bezbłędnie, w~naszym ruchu nie uznał za atak żadnego przepływu skanowania (0\%). Nie wygenerował też fałszywych alarmów dla ruchu normalnego (0\%) (rys.~\ref{fig:wykonalnosc}). Przyczyną są różnice w~sposobie liczenia cech: implementacja \texttt{cicflowmeter} w~Pythonie liczy inaczej niż oryginalny CICFlowMeter (Java) m.in. długości pakietów, wartości \texttt{Init\_Win\_bytes} i~liczby pakietów w~przepływie. Długości pakietów są najważniejszymi cechami modelu (rys.~\ref{fig:cicids-cechy}), więc model „widzi” inny ruch niż ten, na którym się uczył. Wniosek: modelu CICIDS2017 nie da się bezpośrednio zastosować w~naszym środowisku. Zgodnie z~planem awaryjnym z~raportu nr~1 przygotowano model uczony na alertach Wazuh (pkt~\ref{zadanie-ait-dane}--\ref{zadanie-ait-ocena}).\par
+\textbf{Materiały potwierdzające:} rys.~2 i~3; notatnik \nolinkurl{scr/feasibility_cicflowmeter.ipynb} (gałąź \texttt{main}).
+
+%------------------------------------------------------------
+\subsubsection{\studentC: Pozyskanie, oczyszczenie i~podział zbioru AIT-ADS}\label{zadanie-ait-dane}
+\textbf{Cel i zakres:} Przygotowanie danych do modelu, który pracuje na tym samym typie danych, jaki zbiera nasz SIEM, czyli na alertach Wazuh, a~nie na przepływach sieciowych.\par
+\textbf{Wykonane prace:}
+\begin{itemize}
+\item Pobrano publiczny zbiór AIT Alert Data Set (Zenodo, rekord 8263181): alerty Wazuh (zawierające też alerty Suricata) z~8~sieci testowych -- fox, harrison, russellmitchell, santos, shaw, wardbeck, wheeler i~wilson. W~każdej sieci zapisano kilka dni zwykłej pracy oraz wieloetapowy atak: skanowanie sieci i~usług, skanowanie aplikacji WWW narzędziami dirb i~wpscan, webshell, łamanie haseł, reverse shell, eskalację uprawnień, zatrzymanie usługi i~wyciek danych przez DNS.
+\item Etykiety nadano na podstawie pliku \texttt{labels.csv}, który podaje przedziały czasowe kolejnych faz ataku w~każdej sieci.
+\item Alerty pogrupowano w~okna czasowe po 60~s. Dla każdego okna policzono cechy, które da się wyznaczyć także w~naszym Wazuh: liczbę alertów, średni i~maksymalny poziom reguł, liczbę alertów o~poziomie co najmniej 7, liczbę unikalnych reguł i~adresów, liczbę alertów z~poszczególnych grup reguł (np. \texttt{recon}, \texttt{web}, \texttt{accesslog}, \texttt{attack}, \texttt{web\_scan}, \texttt{dovecot}) i~taktyk MITRE ATT\&CK. Dodano też cechy względne (\texttt{\_rel}): wartość w~oknie w~stosunku do typowego poziomu z~ostatniej godziny, aby model nie zależał od wielkości sieci.
+\item Przygotowano etykiety binarne (atak / brak ataku) i~wieloklasowe (nazwa fazy ataku) oraz podzielono okna na zbiór treningowy i~testowy.
+\end{itemize}
+\textbf{Rezultat i weryfikacja:} Zbiór testowy zawiera 11\,245 okien, w~tym 26 okien ataku: dirb (17), service\_scans (3), network\_scans (2) oraz po jednym oknie fazy cracking, privilege\_escalation, reverse\_shell i~wpscan (rys.~\ref{fig:ait-multi}). Ataki stanowią więc ok.~0,2\% okien, co odpowiada rzeczywistej sytuacji w~SIEM, gdzie zdecydowana większość alertów nie dotyczy ataku.\par
+\textbf{Materiały potwierdzające:} rys.~10.
+
+%------------------------------------------------------------
+\subsubsection{\studentA: Trenowanie modeli na AIT-ADS}\label{zadanie-ait-modele}
+\textbf{Cel i zakres:} Wytrenowanie modeli wykrywających okresy ataku na podstawie alertów Wazuh.\par
+\textbf{Wykonane prace:} Na zbiorze treningowym AIT-ADS wytrenowano i~zapisano trzy modele: Random Forest w~klasyfikacji binarnej, Random Forest w~klasyfikacji wieloklasowej (rozpoznanie fazy ataku) oraz Isolation Forest (model nienadzorowany). Przeanalizowano ważność cech modelu binarnego (rys.~\ref{fig:ait-cechy}).\par
+\textbf{Rezultat i weryfikacja:} Modele zostały zapisane i~ocenione (pkt~\ref{zadanie-ait-ocena}). Najważniejsze cechy modelu binarnego to aktywność grupy reguł \texttt{recon} (rozpoznanie, wartość względna i~bezwzględna), liczba różnych reguł w~oknie, aktywność grup \texttt{accesslog}, \texttt{attack} i~\texttt{web}, średni poziom reguł i~liczba alertów. Model opiera się więc na sygnałach typowych dla skanowania i~ataków na aplikacje WWW.\par
+\textbf{Materiały potwierdzające:} rys.~11.
+
+%------------------------------------------------------------
+\subsubsection{\studentA: Ocena modeli na zbiorze testowym AIT-ADS}\label{zadanie-ait-ocena}
+\textbf{Cel i zakres:} Sprawdzenie, jak dobrze modele wykrywają okresy ataku w~alertach Wazuh, i~porównanie podejścia nadzorowanego z~nienadzorowanym.\par
+\textbf{Wykonane prace:} Wyznaczono macierze pomyłek, precision, recall, F1, FPR, ROC AUC i~PR AUC dla Random Forest i~Isolation Forest (rys.~\ref{fig:ait-cm}, \ref{fig:ait-porownanie}) oraz macierz pomyłek modelu wieloklasowego (rys.~\ref{fig:ait-multi}).\par
+\textbf{Rezultat i weryfikacja:} Random Forest wykrył 16 z~26 okien ataku przy 6~fałszywych alarmach na 11\,219 okien bez ataku: precision 0,73, recall 0,62, F1 0,67, FPR 0,05\%, ROC AUC ok.~0,90, PR AUC ok.~0,76. Isolation Forest ma ROC AUC ok.~0,94 i~PR AUC ok.~0,61. Macierze pomyłek obu modeli są identyczne, co wymaga sprawdzenia (pkt~\ref{sec:problemy}). Model wieloklasowy poprawnie rozpoznał wszystkie okna fazy dirb (17/17) i~skanowania sieci (2/2), a~okno wpscan zaklasyfikował jako dirb, czyli również jako skanowanie aplikacji WWW. Okna faz „cichych” - łamanie haseł, reverse shell, eskalacja uprawnień - oraz skanowania usług model uznał za ruch normalny. Fazy te dają w~Wazuh głównie alerty takie same jak zwykła praca sieci, więc są w~alertach słabo widoczne. Wynik na CICIDS2017 jest wyższy, ale tamten model nie działa na naszych danych (pkt~\ref{zadanie-wykonalnosc}); model na alertach pracuje na danych, które nasz SIEM już zbiera.\par
+\textbf{Materiały potwierdzające:} rys.~8--10.
+
+%------------------------------------------------------------
+\subsubsection{\studentB: Reguły Sigma w~formacie Wazuh}\label{zadanie-sigma}
+\textbf{Cel i zakres:} Uzupełnienie wbudowanych reguł Wazuh o~reguły społeczności Sigma, obejmujące dwa scenariusze projektu: ataki brute force na usługę SSH oraz skanowanie portów.\par
+
+\textbf{Wykonane prace:}
+\begin{itemize}
+\item Z~repozytorium SigmaHQ wybrano trzy reguły: \texttt{e76b413a} (wykrywanie podejrzanych komunikatów demona OpenSSH), \texttt{fc947f8e} (nieudane próby logowania na co najmniej 4~różne konta z~jednego adresu IP w~ciągu 24 godzin) oraz \texttt{fab0ddf0} (próby połączenia z~ponad 10 różnymi portami zablokowane przez zaporę z~jednego adresu IP w~ciągu 24 godzin).
+
+\item Dwie z~wybranych reguł wykorzystują starszą składnię agregacji (\texttt{| count() by}), nieobsługiwaną przez zastosowane automatyczne konwertery. Z~tego względu ich logikę zaimplementowano ręcznie z~wykorzystaniem mechanizmu korelacji zdarzeń Wazuh, obejmującego parametry \texttt{if\_matched\_sid}, \texttt{frequency}, \texttt{timeframe}, \texttt{same\_srcip} oraz \texttt{different\_user} / \texttt{different\_dstport} (rys.~\ref{fig:sigma-mapowanie}). W~rezultacie utworzono reguły o~identyfikatorach 100300--100302 oraz 100310--100311.
+
+\item Ustalono, że 4~z~11 komunikatów uwzględnionych w~regule \texttt{e76b413a} jest już obsługiwanych przez wbudowane reguły Wazuh (5707, 5714, 5747, 5748). Ponadto komunikat PAM, na którym opiera się oryginalna reguła Sigma, jest w~Wazuh wyciszany jako duplikat. Z~tego względu logikę wykrywania dostosowano do równoważnych komunikatów generowanych przez demona sshd.
+
+\item Zidentyfikowano ograniczenie wbudowanego dekodera UFW, który rozpoznaje wyłącznie logi zawierające znacznik czasu jądra, niewystępujący w~nowszych wersjach Ubuntu. W~celu zapewnienia obsługi drugiego formatu logów opracowano i~dodano własny dekoder.
+
+\item Przygotowane reguły wdrożono na serwerze SIEM i~przetestowano za pomocą narzędzia \texttt{wazuh-logtest}. Weryfikację przeprowadzono na przygotowanych liniach logów, wykorzystując adresy IP z~zakresów dokumentacyjnych określonych w~RFC~5737.
+\end{itemize}
+
+\textbf{Rezultat i~weryfikacja:} Wszystkie zaimplementowane reguły działają zgodnie z~założonymi warunkami wykrywania Sigma (rys.~\ref{fig:logtest-100300}--\ref{fig:logtest-100311}). Reguła 100300 reaguje na pierwszy podejrzany komunikat, reguły 100301 i~100302 uruchamiają się po czwartej nieudanej próbie logowania na inne konto, natomiast reguła 100311 generuje alert po wykryciu prób połączenia z~jedenastym różnym zablokowanym portem. Alertom przypisano techniki MITRE ATT\&CK: T1190, T1110 i~T1046. Wbudowane reguły Wazuh wykrywają zgadywanie haseł dopiero po 10~próbach, dlatego opracowane reguły Sigma umożliwiają wcześniejsze wykrywanie prób logowania rozproszonych na wiele kont. Podczas testów wykryto również błąd w~pierwszej wersji implementacji, powodujący wygenerowanie alertu już po drugim zdarzeniu, zamiast po osiągnięciu założonego progu. Przyczynę zidentyfikowano na podstawie analizy kodu źródłowego Wazuh, a~następnie skorygowano wartości parametru \texttt{frequency}.\par
+
+\textbf{Materiały potwierdzające:} rys.~12--16; katalog \nolinkurl{wazuh/sigma/} w~repozytorium kodu, zawierający zaimplementowane reguły, własny dekoder, linie testowe, instrukcję oraz oryginalne reguły Sigma.
+%------------------------------------------------------------
+\subsubsection{\studentB: Panel graficzny do wizualizacji alertów}\label{zadanie-panel}
+\textbf{Cel i zakres:} Opracowanie warstwy prezentacji systemu w~postaci interaktywnego panelu umożliwiającego wizualizację i~analizę alertów bezpieczeństwa generowanych przez Wazuh, z~możliwością późniejszego uwzględnienia wyników detekcji modelu ML.\par
+
+\textbf{Wykonane prace:}
+\begin{itemize}
+\item Opracowano aplikację wykorzystującą framework Streamlit oraz bibliotekę Plotly (katalog \texttt{dashboard/}). Moduł \texttt{wazuh\_client.py} odpowiada za pobieranie alertów z~Wazuh Indexer z~wykorzystaniem indeksu \texttt{wazuh-alerts-4.x-*}, natomiast moduł \texttt{app.py} realizuje ich prezentację w~interfejsie graficznym.
+
+\item Zaimplementowano zestaw wskaźników podsumowujących stan bezpieczeństwa, obejmujący całkowitą liczbę alertów, liczbę alertów o~średnim i~wysokim poziomie istotności, liczbę aktywnych agentów oraz liczbę unikalnych źródłowych adresów IP. Panel udostępnia również zakładki umożliwiające analizę rozkładu alertów w~czasie z~podziałem na poziomy istotności, przegląd wykryć według taktyk i~technik MITRE ATT\&CK, analizę źródłowych adresów IP oraz przegląd szczegółowej listy alertów. Lista umożliwia wyszukiwanie i~podgląd pełnej zawartości dokumentów w~formacie JSON. Przygotowano także osobną zakładkę przeznaczoną do prezentacji przyszłych wykryć modelu ML. Dane można filtrować według zakresu czasu, agentów oraz minimalnego poziomu reguły. Automatyczne odświeżanie widoku skonfigurowano z~interwałem 60~s.
+
+\item Zadbano o~bezpieczny sposób udostępniania panelu. Aplikacja działa na serwerze SIEM i~nasłuchuje wyłącznie na lokalnym interfejsie \texttt{127.0.0.1}. Dostęp do niej realizowany jest za pośrednictwem tunelu SSH, co eliminuje konieczność otwierania dodatkowych portów w~grupie zabezpieczeń. Dane uwierzytelniające do Wazuh Indexer przechowywane są poza kodem źródłowym, w~pliku \texttt{\textasciitilde/.panel.env}, do którego dostęp ograniczono uprawnieniami \texttt{600}. Dodatkowo przygotowano tryb demonstracyjny wykorzystujący dane syntetyczne, w~tym adresy IP z~zakresów dokumentacyjnych RFC~5737, umożliwiający prezentację działania aplikacji bez połączenia z~serwerem SIEM.
+\end{itemize}
+
+\textbf{Rezultat i~weryfikacja:} Opracowany panel działa poprawnie i~prezentuje alerty pobierane z~rzeczywistego środowiska Wazuh (rys.~\ref{fig:panel}). Poprawność prezentowanych danych zweryfikowano przez porównanie wyników z~Wazuh Dashboard dla identycznego zakresu czasu. W~obu interfejsach uzyskano zgodne wartości: 4\,644 alerty ogółem, w~tym 942 alerty o~średnim oraz 8~alertów o~wysokim poziomie istotności.\par
+
+\textbf{Materiały potwierdzające:} rys.~\ref{fig:panel}; katalog \texttt{dashboard/} w~repozytorium kodu (gałąź \texttt{dashboard}), zawierający kod aplikacji i~moduły odpowiedzialne za komunikację z~Wazuh Indexer oraz prezentację danych.
+
+\subsection{Problemy i zmiany w planie}\label{sec:problemy}
+\begin{itemize}
+\item \textbf{Model CICIDS2017 nie działa na ruchu z~AWS.} Test wykonalności (pkt~\ref{zadanie-wykonalnosc}) dał 0\% wykrytego skanowania z~powodu innego sposobu liczenia cech w~implementacji \texttt{cicflowmeter}. Zmiana podejścia: model główny pracuje na alertach Wazuh (AIT-ADS). Model CICIDS2017 zostaje w~projekcie jako wynik badawczy i~punkt porównania.
+\item \textbf{Fazy ataku słabo widoczne w~alertach.} Część faz ataku w~AIT-ADS (łamanie haseł, reverse shell, eskalacja uprawnień, wyciek przez DNS) daje głównie alerty takie same jak zwykła praca sieci. Model na alertach ich nie wykrywa; zostanie to opisane jako ograniczenie podejścia, a~wyniki będą podawane osobno dla poszczególnych faz.
+\item \textbf{Mała liczba okien ataku i~identyczne wyniki modeli na AIT-ADS.} W~zbiorze testowym jest tylko 26 okien ataku, więc wyniki mają dużą niepewność. Random Forest i~Isolation Forest dały identyczną macierz pomyłek, co wskazuje na możliwy błąd w~notatniku (np. użycie tych samych predykcji przy obu macierzach). Wyniki zostaną sprawdzone, a~ocena powtórzona metodą \textit{leave-one-scenario-out} (trening na 7~sieciach, test na ósmej, której model nie widział).
+\item \textbf{Liczenie progów w~regułach Wazuh.} Dokumentacja nie opisuje dokładnie, przy którym zdarzeniu uruchamia się reguła z~\texttt{frequency}. Pierwsza wersja reguł Sigma uruchamiała się za wcześnie; błąd wykrył test w~\texttt{wazuh-logtest} i~został poprawiony.
+\item \textbf{Zmienne adresy IP.} Publiczny adres serwera zmienia się po każdym uruchomieniu instancji, a~adresy domowe członkiń zespołu też się zmieniają (również przy włączonym VPN). Wymaga to ręcznej aktualizacji reguł grupy zabezpieczeń. Rozważamy adres Elastic IP dla serwera i~AWS Systems Manager Session Manager.
+\end{itemize}
+
+\subsection{Plan prac na kolejny okres}\label{sec:plan}
+
+\begin{tabularx}{\textwidth}{@{}Y p{0.25\textwidth} Y@{}}
+\toprule
+Zadanie & Odpowiedzialni & Oczekiwany rezultat\\
+\midrule
+Zebranie logów i alertów z~naszego środowiska Wazuh (AWS) podczas kontrolowanych testów oraz sprawdzenie na nich wytrenowanych modeli & \studentA, \studentC & Zbiór alertów z serwera i wynik modeli na tych danych. Decyzja, czy modeli działają na naszych danych\\
+Połączenie modelu ML i~panelu z~systemem SIEM: skrypt pobierający co minutę alerty z~Wazuh Indexer, liczący cechy, uruchamiający model i~zapisujący wynik jako zdarzenie dla Wazuh & \studentA & Wykrycia modelu widoczne w~Wazuh i~w~zakładce „Wykrycia ML” panelu\\
+Osobny użytkownik indexera tylko do odczytu dla panelu; test reguł Sigma na żywym ruchu & \studentB & Panel nie korzysta z~konta \texttt{admin}; alerty Sigma z~prawdziwych zdarzeń\\
+Aktualizacja dokumentacji (zmiana podejścia do modelu, panel, reguły Sigma) & wszystkie & Zaktualizowana dokumentacja projektowa i~instalacyjna\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Wykorzystanie AI i materiałów zewnętrznych}
+\textbf{AI jako wsparcie prac:} Przy realizacji zadań opisanych w pkt 1.3.7 i 1.3.8 korzystano pomocniczo z asystenta Claude: przy projektowaniu wyglądu panelu, debugowaniu kodu, przygotowywaniu komend oraz weryfikacji wyników.\par
+W zadaniach opisanych w pkt. 1.3.1-1.3.6 AI (Claude i ChatGPT) wspomagało w debugowaniu kodu.\par
+\textbf{AI jako część projektu:} W~tym okresie oceniono modele Random Forest i~Isolation Forest na CICIDS2017, sprawdzono model na ruchu z~AWS oraz zbudowano i~oceniono modele na alertach Wazuh (pkt~\ref{zadanie-ocena}--\ref{zadanie-ait-ocena}).\par
+\textbf{Materiały zewnętrzne:}
+\begin{itemize}
+\item AIT Alert Data Set, Zenodo, rekord 8263181, \url{https://zenodo.org/records/8263181}, licencja CC BY 4.0. Wymaga cytowania: M.~Landauer, F.~Skopik, M.~Wurzenberger, \textit{Introducing a~New Alert Data Set for Multi-Step Attack Analysis}, 2024.
+\item Reguły Sigma, repozytorium SigmaHQ, \url{https://github.com/SigmaHQ/sigma}, licencja Detection Rule License 1.1 (wymaga podania autora i~źródła; oryginalne pliki dołączono w~\nolinkurl{wazuh/sigma/sigma_zrodla}).
+\item Wazuh 4.14.10: wbudowane reguły i~dekodery (sshd, UFW, firewall) oraz dokumentacja składni reguł, \url{https://documentation.wazuh.com}, licencja GPLv2.
+\item Biblioteki i~narzędzia: Streamlit (Apache 2.0), Plotly (MIT), requests (Apache 2.0), scikit-learn (\texttt{RandomForestClassifier}, \texttt{IsolationForest}), pandas, matplotlib, seaborn, \texttt{cicflowmeter} (Python), \texttt{tcpdump}, \texttt{nmap} -- skanowanie wyłącznie własnych instancji w~sieci VPC projektu.
+\end{itemize}
+
+\subsection{Załączniki i aktualna wersja projektu}\label{sec:zalaczniki}
+
+\textbf{Repozytorium lub miejsce przechowywania materiałów:}\\
+kod projektu: \url{\repokod}\\
+dokumentacja i~załączniki: \url{\repodok}\\
+rysunki do raportu: \url{\zalaczniki}\par
+
+\textbf{Wersja na koniec okresu:}\\
+repozytorium kodu, stan gałęzi \texttt{model-training}, \texttt{dashboard}, \texttt{feasibility-test} i~\texttt{sigma-rules} na dzień 04.12.2026\par
+
+\textbf{Pliki projektu powstałe w~tym okresie} (repozytorium kodu): \nolinkurl{dashboard/} (\texttt{app.py}, \texttt{wazuh\_client.py}, \texttt{requirements.txt}, \texttt{start\_panel.sh}, \texttt{README.md}), \nolinkurl{scr/feasibility_cicflowmeter.ipynb}, \nolinkurl{wazuh/sigma/} (\texttt{sigma\_rules.xml}, \texttt{sigma\_decoders.xml}, \texttt{testy\_logtest.txt}, \texttt{INSTRUKCJA\_SIGMA.txt}), notatniki oceny modeli i~przygotowania zbioru AIT-ADS.\par
+
+\textbf{Rysunki} (repozytorium dokumentacji; wszystkie rysunki zamieszczono w~pkt~\ref{sec:rysunki}):
+
+\begin{tabularx}{\textwidth}{@{}p{0.125\textwidth} >{\footnotesize\raggedright\arraybackslash}p{0.38\textwidth} Y@{}}
+\toprule
+Oznaczenie & Plik / odnośnik & Opis i powiązane zadanie\\
+\midrule
+Rys. 1 & \texttt{Z01\_panel\_streamlit.png} & Panel alertów na prawdziwych danych z~Wazuh, pkt~\ref{zadanie-panel}\\
+Rys. 2 & \texttt{Z02\_tcpdump\_skan.jpg} & Ruch przechwycony podczas skanowania portów, pkt~\ref{zadanie-wykonalnosc}\\
+Rys. 3 & \texttt{Z03\_wykonalnosc\_wynik.png} & Wynik modelu CICIDS2017 na ruchu z~AWS, pkt~\ref{zadanie-wykonalnosc}\\
+Rys. 4 & \texttt{Z04a\_cicids\_cm\_rf.png},\newline \texttt{Z04b\_cicids\_cm\_if.png} & Macierze pomyłek Random Forest i~Isolation Forest (CICIDS2017), pkt~\ref{zadanie-ocena}, \ref{zadanie-if}\\
+Rys. 5 & \texttt{Z05\_cicids\_rf\_vs\_if.png} & Porównanie metryk obu modeli (CICIDS2017), pkt~\ref{zadanie-if}\\
+Rys. 6 & \texttt{Z06\_cicids\_cm\_multiclass.png} & Macierz pomyłek modelu wieloklasowego (CICIDS2017), pkt~\ref{zadanie-ocena}\\
+Rys. 7 & \texttt{Z07\_cicids\_waznosc\_cech.png} & Najważniejsze cechy modelu binarnego (CICIDS2017), pkt~\ref{zadanie-ocena}\\
+Rys. 8 & \texttt{Z08a\_ait\_cm\_rf.png},\newline \texttt{Z08b\_ait\_cm\_if.png} & Macierze pomyłek Random Forest i~Isolation Forest (AIT-ADS), pkt~\ref{zadanie-ait-ocena}\\
+Rys. 9 & \texttt{Z09\_ait\_rf\_vs\_if.png} & Porównanie metryk obu modeli (AIT-ADS), pkt~\ref{zadanie-ait-ocena}\\
+Rys. 10 & \texttt{Z10\_ait\_cm\_multiclass.png} & Macierz pomyłek modelu wieloklasowego -- fazy ataku (AIT-ADS), pkt~\ref{zadanie-ait-dane}, \ref{zadanie-ait-ocena}\\
+Rys. 11 & \texttt{Z11\_ait\_waznosc\_cech.png} & Najważniejsze cechy modelu na alertach Wazuh, pkt~\ref{zadanie-ait-modele}\\
+Rys. 12 & \texttt{Z12\_sigma\_mapowanie.png} & Mapowanie reguł Sigma na reguły Wazuh, pkt~\ref{zadanie-sigma}\\
+Rys. 13 & \texttt{Z13\_logtest\_100300.png} & Test reguły 100300 w~\texttt{wazuh-logtest}, pkt~\ref{zadanie-sigma}\\
+Rys. 14 & \texttt{Z14\_logtest\_100301.png} & Test reguły 100301, pkt~\ref{zadanie-sigma}\\
+Rys. 15 & \texttt{Z15\_logtest\_100302.png} & Test reguły 100302, pkt~\ref{zadanie-sigma}\\
+Rys. 16 & \texttt{Z16\_logtest\_100311.png} & Test reguły 100311 i~dekodera UFW, pkt~\ref{zadanie-sigma}\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection{Rysunki}\label{sec:rysunki}
+Poniżej zamieszczono wszystkie rysunki wymienione w~tabeli w~pkt~\ref{sec:zalaczniki}. Numeracja jest zgodna z~tą tabelą, a~do rysunków odwołują się opisy prac w~pkt~1.3.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/Z01_panel_streamlit.png}
+\rysnr{1}
+\caption{Panel alertów bezpieczeństwa (Streamlit) podłączony do Wazuh Indexer: wskaźniki, alerty w~czasie według poziomu, najczęstsze reguły i~alerty według agenta.}
+\label{fig:panel}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/Z02_tcpdump_skan.jpg}
+\rysnr{2}
+\caption{Fragment ruchu przechwyconego na instancji monitorowanej podczas skanowania portów z~serwera SIEM: pakiety SYN do kolejnych portów (adresy prywatne VPC).}
+\label{fig:tcpdump}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{images/Z03_wykonalnosc_wynik.png}
+\rysnr{3}
+\caption{Wynik testu wykonalności: model Random Forest z~CICIDS2017 nie uznał za atak żadnego przepływu skanowania z~naszego środowiska.}
+\label{fig:wykonalnosc}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{images/Z04a_cicids_cm_rf.png}\hfill
+\includegraphics[width=0.48\textwidth]{images/Z04b_cicids_cm_if.png}
+\rysnr{4}
+\caption{CICIDS2017, klasyfikacja binarna: macierz pomyłek Random Forest (z~lewej) i~Isolation Forest (z~prawej) na zbiorze testowym (504\,160 przepływów).}
+\label{fig:cicids-cm}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/Z05_cicids_rf_vs_if.png}
+\rysnr{5}
+\caption{CICIDS2017: porównanie precision, recall, F1, odsetka fałszywych alarmów i~ROC AUC dla Random Forest i~Isolation Forest.}
+\label{fig:cicids-porownanie}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/Z06_cicids_cm_multiclass.png}
+\rysnr{6}
+\caption{CICIDS2017: znormalizowana macierz pomyłek modelu wieloklasowego (wartości w~wierszu sumują się do 1).}
+\label{fig:cicids-multi}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{images/Z07_cicids_waznosc_cech.png}
+\rysnr{7}
+\caption{CICIDS2017: 20 najważniejszych cech modelu binarnego Random Forest.}
+\label{fig:cicids-cechy}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{images/Z08a_ait_cm_rf.png}\hfill
+\includegraphics[width=0.48\textwidth]{images/Z08b_ait_cm_if.png}
+\rysnr{8}
+\caption{AIT-ADS, okna 60~s z~alertami Wazuh: macierz pomyłek Random Forest (z~lewej) i~Isolation Forest (z~prawej).}
+\label{fig:ait-cm}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/Z09_ait_rf_vs_if.png}
+\rysnr{9}
+\caption{AIT-ADS: porównanie metryk Random Forest i~Isolation Forest.}
+\label{fig:ait-porownanie}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/Z10_ait_cm_multiclass.png}
+\rysnr{10}
+\caption{AIT-ADS: macierz pomyłek modelu wieloklasowego rozpoznającego fazę ataku.}
+\label{fig:ait-multi}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{images/Z11_ait_waznosc_cech.png}
+\rysnr{11}
+\caption{AIT-ADS: 20 najważniejszych cech modelu binarnego (\texttt{grp\_} - liczba alertów z~grupy reguł, \texttt{\_rel} - wartość względem ostatniej godziny).}
+\label{fig:ait-cechy}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images/Z12_sigma_mapowanie.png}
+\rysnr{12}
+\caption{Mapowanie wybranych reguł Sigma na reguły Wazuh.}
+\label{fig:sigma-mapowanie}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/Z13_logtest_100300.png}
+\rysnr{13}
+\caption{Test reguły 100300 (Sigma \texttt{e76b413a}) w~\texttt{wazuh-logtest}: podejrzany błąd OpenSSH, MITRE T1190.}
+\label{fig:logtest-100300}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/Z14_logtest_100301.png}
+\rysnr{14}
+\caption{Test reguły 100301 (Sigma \texttt{fc947f8e}): alert przy czwartej nieudanej próbie logowania na inne nieistniejące konto z~tego samego adresu, MITRE T1110.}
+\label{fig:logtest-100301}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/Z15_logtest_100302.png}
+\rysnr{15}
+\caption{Test reguły 100302 (Sigma \texttt{fc947f8e}): alert przy czwartej nieudanej próbie logowania na inne istniejące konto.}
+\label{fig:logtest-100302}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{images/Z16_logtest_100311.png}
+\rysnr{16}
+\caption{Test reguły 100311 (Sigma \texttt{fab0ddf0}): log UFW rozpoznany przez nowy dekoder, alert skanowania portów przy jedenastym zablokowanym porcie, MITRE T1046.}
+\label{fig:logtest-100311}
+\end{figure}
+
+\end{document}
