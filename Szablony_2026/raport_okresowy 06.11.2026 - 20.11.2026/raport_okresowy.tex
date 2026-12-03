@@ -155,7 +155,7 @@ Osoba & Zadanie & Stan & Opis\\
 \item Oczyszczono dane: usunięto spacje z~nazw kolumn, zamieniono wartości nieskończone na brakujące, usunięto 308\,381 duplikatów oraz rekordy z~brakującymi wartościami.
 \item Przeanalizowano rozkład klas (15 klas, w~tym 14 typów ataków; ruch normalny BENIGN stanowi 83,11\% rekordów) i~przygotowano jego wykres.
 \item Utworzono dwa warianty etykiet: binarny (0 -- ruch normalny, 1 -- atak) i~wieloklasowy (typ ataku).
-\item Dla każdego wariantu wykonano stratyfikowany podział na zbiór treningowy (80\%) i~testowy (20\%). Cechy przeskalowano metodą \texttt{StandardScaler} dopasowaną wyłącznie na zbiorze treningowym, aby uniknąć wycieku informacji ze zbioru testowego. Wyliczono wagi klas (\texttt{compute\_class\_weight}) kompensujące niezbalansowanie danych.
+\item Dla każdego wariantu wykonano stratyfikowany podział na zbiór treningowy (80\%) i~testowy (20\%). Cechy przeskalowano metodą \texttt{StandardScaler}. Wyliczono wagi klas (\texttt{compute\_class\_weight}) kompensujące niezbalansowanie danych.
 \item Wyniki zapisano jako pliki CSV w~katalogu \nolinkurl{datasets/cicids2017/processed} (rys.~\ref{fig:przetworzone}). Dane nie są przechowywane w~repozytorium ze względu na rozmiar (ponad 1~GB). Do repozytorium dodano plik \nolinkurl{requirements.txt}.
 \end{itemize}
 \textbf{Rezultat i weryfikacja:} Połączony zbiór surowy zawierał 2\,830\,743 rekordy i~79~kolumn (78~cech przepływów sieciowych wygenerowanych narzędziem CICFlowMeter oraz etykieta \texttt{Label}). Po oczyszczeniu pozostało 2\,520\,798 rekordów: 2\,095\,057 rekordów ruchu normalnego i~425\,741 rekordów ataków. Zbiór treningowy liczy 2\,016\,638 rekordów, a~testowy 504\,160 rekordów (78 cech). Wagi klas w~wariancie binarnym wynoszą 0,60 dla ruchu normalnego i~2,96 dla ataków.\par
@@ -196,7 +196,8 @@ Osoba & Zadanie & Stan & Opis\\
 %------------------------------------------------------------
 \subsubsection{\studentC, \studentA: Instalacja Wazuh, konta użytkowników i~środowisko pracy}\label{zadanie-srodowisko}
 \textbf{Cel i zakres:} Przygotowanie wspólnego środowiska pracy zespołu na serwerze chmurowym i~lokalnie.\par
-\textbf{Wykonane prace:} Zainstalowano Wazuh w~wariancie \textit{all-in-one} (manager, indexer i~dashboard na jednej instancji). Skonfigurowano dostęp do serwera przez SSH z~uwierzytelnianiem kluczem. Utworzono osobne konta użytkowników systemu Linux dla każdej członkini zespołu, co zapewnia rozliczalność działań i~pozwala nie współdzielić konta \texttt{ubuntu}. Środowisko pracy z~kodem zmieniono z~Google Colab na Visual Studio Code. Utworzono repozytorium kodu z~katalogiem \texttt{scr/}, w~którym przygotowano notatniki dla kolejnych etapów (\texttt{download\_dataset}, \texttt{prepare\_data}, \texttt{preprocess}, \texttt{train}, \texttt{evaluate}), oraz gałąź roboczą \texttt{model-training}.\par
+\textbf{Wykonane prace:} Karolina Graf: Zainstalowano Wazuh w~wariancie \textit{all-in-one} (manager, indexer i~dashboard na jednej instancji). Skonfigurowano dostęp do serwera przez SSH z~uwierzytelnianiem kluczem. Utworzono osobne konta użytkowników systemu Linux dla każdej członkini zespołu, co zapewnia rozliczalność działań i~pozwala nie współdzielić konta \texttt{ubuntu}. \par 
+Mylana Herasymenko: Środowisko pracy z~kodem zmieniono z~Google Colab na Visual Studio Code. Utworzono repozytorium kodu z~katalogiem \texttt{scr/}, w~którym przygotowano notatniki dla kolejnych etapów (\texttt{download\_dataset}, \texttt{prepare\_data}, \texttt{preprocess}, \texttt{train}, \texttt{evaluate}), oraz gałąź roboczą \texttt{model-training}.\par
 \textbf{Rezultat i weryfikacja:} Wszystkie członkinie zespołu mogą zalogować się na serwer na własne konta. Panel Wazuh był dostępny przed dalszą konfiguracją opisaną w~pkt~\ref{zadanie-b1}.\par
 \textbf{Materiały potwierdzające:} rys.~4 i~5; repozytorium kodu \url{\repokod}.
 
@@ -209,21 +210,21 @@ Osoba & Zadanie & Stan & Opis\\
 \item \texttt{validate\_data()} -- sprawdza brak wartości brakujących oraz zgodność wymiarów: tę samą liczbę cech w~zbiorze treningowym i~testowym oraz tę samą liczbę rekordów cech i~etykiet.
 \end{itemize}
 Po walidacji dane zamieniono na tablice NumPy, dołączono listę nazw cech i~zapisano całość w~skompresowanym pliku \nolinkurl{processed_data.joblib} (rys.~\ref{fig:przetworzone}).\par
-\textbf{Rezultat i weryfikacja:} Wszystkie 8~zbiorów wczytano poprawnie. Nie wykryto wartości brakujących, a~wszystkie warunki zgodności wymiarów zostały spełnione (zbiory treningowe: 2\,016\,638 $\times$ 78, testowe: 504\,160 $\times$ 78). Plik \nolinkurl{processed_data.joblib} jest jednym źródłem danych dla notatnika \texttt{train.ipynb}.\par
+\textbf{Rezultat i weryfikacja:} Wszystkie 8~zbiorów wczytano poprawnie. Nie wykryto wartości brakujących, a~wszystkie warunki zgodności wymiarów zostały spełnione. Plik \nolinkurl{processed_data.joblib} jest jednym źródłem danych dla notatnika \texttt{train.ipynb}.\par
 \textbf{Materiały potwierdzające:} rys.~17; notatnik \nolinkurl{scr/preprocess.ipynb} w~repozytorium kodu.
 
 %------------------------------------------------------------
 \subsubsection{\studentC: Trenowanie modelu Random Forest -- klasyfikacja binarna}\label{zadanie-rf-bin}
 \textbf{Cel i zakres:} Wytrenowanie pierwszego modelu uczenia maszynowego, który rozróżnia ruch normalny i~ruch związany z~atakiem.\par
 \textbf{Wykonane prace:} W~notatniku \nolinkurl{scr/train.ipynb} wczytano dane z~pliku \nolinkurl{processed_data.joblib} i~wytrenowano klasyfikator \texttt{RandomForestClassifier} (biblioteka scikit-learn) na zbiorze treningowym w~wariancie binarnym. Parametry: 100~drzew (\texttt{n\_estimators=100}), ważenie klas \texttt{class\_weight="balanced\_subsample"} kompensujące przewagę ruchu normalnego (ok.~83\% rekordów), stałe ziarno losowości (\texttt{random\_state=42}) dla powtarzalności wyników, trenowanie równoległe na wszystkich rdzeniach procesora (\texttt{n\_jobs=-1}). Wytrenowany model zapisano w~pliku \nolinkurl{models/random_forest_binary.joblib}.\par
-\textbf{Rezultat i weryfikacja:} Model wytrenowano i~zapisano (plik ok.~37~MB). Ocena skuteczności na zbiorze testowym (precision, recall, F1, odsetek fałszywych alarmów, macierz pomyłek) zostanie wykonana w~notatniku \texttt{evaluate.ipynb} w~kolejnym okresie (pkt~\ref{sec:plan}).\par
+\textbf{Rezultat i weryfikacja:} Model wytrenowano i~zapisano. Ocena skuteczności na zbiorze testowym (precision, recall, F1, odsetek fałszywych alarmów, macierz pomyłek) zostanie wykonana w~notatniku \texttt{evaluate.ipynb} w~kolejnym okresie (pkt~\ref{sec:plan}).\par
 \textbf{Materiały potwierdzające:} notatnik \nolinkurl{scr/train.ipynb} i~plik \nolinkurl{models/random_forest_binary.joblib} w~repozytorium kodu.
 
 %------------------------------------------------------------
 \subsubsection{\studentA: Trenowanie modelu Random Forest -- klasyfikacja wieloklasowa}\label{zadanie-rf-multi}
 \textbf{Cel i zakres:} Wytrenowanie modelu, który oprócz wykrycia ataku rozpoznaje jego typ (np. DoS, DDoS, PortScan, SSH-Patator). Analityk otrzymuje dzięki temu bardziej szczegółową informację w~alercie.\par
 \textbf{Wykonane prace:} W~notatniku \nolinkurl{scr/train.ipynb} wytrenowano drugi klasyfikator Random Forest na zbiorze treningowym w~wariancie wieloklasowym (15 klas), z~tymi samymi parametrami co model binarny (100~drzew, \texttt{class\_weight="balanced\_subsample"}, \texttt{random\_state=42}). Ważenie klas jest tu szczególnie istotne, ponieważ liczebność klas jest bardzo nierówna: od ponad 2~mln rekordów BENIGN do 11~rekordów Heartbleed. Model zapisano w~pliku \nolinkurl{models/random_forest_multiclass.joblib}.\par
-\textbf{Rezultat i weryfikacja:} Model wytrenowano i~zapisano (plik ok.~103~MB). Ocena skuteczności, z~uwzględnieniem wyników dla poszczególnych klas, zostanie wykonana w~kolejnym okresie (pkt~\ref{sec:plan}).\par
+\textbf{Rezultat i weryfikacja:} Model wytrenowano i~zapisano. Ocena skuteczności, z~uwzględnieniem wyników dla poszczególnych klas, zostanie wykonana w~kolejnym okresie (pkt~\ref{sec:plan}).\par
 \textbf{Materiały potwierdzające:} notatnik \nolinkurl{scr/train.ipynb} i~plik \nolinkurl{models/random_forest_multiclass.joblib} w~repozytorium kodu.
 
 \subsection{Problemy i zmiany w planie}
@@ -236,12 +237,10 @@ Po walidacji dane zamieniono na tablice NumPy, dołączono listę nazw cech i~za
 \item \textbf{Kodowanie etykiet.} Nazwy klas ataków webowych w~plikach źródłowych zawierają nieprawidłowo zakodowany znak (\texttt{Web Attack ? Brute Force}). Etykiety zostaną ujednolicone przed kolejnym trenowaniem modeli.
 \item \textbf{Rozmiar plików modeli.} Model wieloklasowy zajmuje ok.~103~MB, czyli blisko limitu GitHuba dla pojedynczego pliku (100~MiB). Rozważamy przechowywanie modeli poza repozytorium albo z~użyciem Git LFS.
 \item \textbf{Niezgodność cech danych uczących z~logami Wazuh.} Zbiór CICIDS2017 opisuje przepływy sieciowe (cechy z~CICFlowMeter), których nie zawierają logi zbierane przez Wazuh. Planujemy wygenerować te same cechy z~ruchu przechwyconego na instancji monitorowanej (\texttt{tcpdump} + \texttt{cicflowmeter}). Pozwoli to wykrywać ataki niewidoczne w~logach systemowych, np. skanowanie portów. Wyniki modelu będą zapisywane do pliku logu odczytywanego przez agenta Wazuh. Wykonalność podejścia sprawdzimy na początku kolejnego okresu. W~razie niepowodzenia model zostanie zbudowany na cechach wyliczanych z~alertów Wazuh, np. liczbie nieudanych logowań z~jednego adresu w~oknie czasowym.
-\item \textbf{Harmonogram.} Etap~1 planowano zakończyć 07.11.2026. Konfigurację Wazuh zakończono 13.11.2026. Prace etapu~2 przebiegają szybciej niż zakładano: dane przygotowano, a~pierwsze modele wytrenowano przed końcem okresu, więc przesunięcie etapu~1 nie zagraża terminowi etapu~2 (08.12.2026). Zmiana środowiska z~Google Colab na Visual Studio Code nie zmienia zakresu projektu.
 \end{itemize}
 
 \subsection{Plan prac na kolejny okres}\label{sec:plan}
 \podpowiedz{Wymień zadania do kolejnego spotkania, osoby odpowiedzialne oraz oczekiwane rezultaty. Uwzględnij zadania niezakończone i zależności między pracami.}
-\dopotw{przypisanie osób}
 
 \begin{tabularx}{\textwidth}{@{}Y p{0.25\textwidth} Y@{}}
 \toprule
@@ -252,21 +251,66 @@ Model nienadzorowany Isolation Forest i~porównanie z~Random Forest & \studentA 
 Ujednolicenie etykiet, decyzja o~rzadkich klasach, sposób przechowywania modeli & \studentC & Poprawione dane i~uporządkowane repozytorium kodu\\
 Test wykonalności: przechwycenie ruchu (\texttt{tcpdump}) podczas skanowania \texttt{nmap}, konwersja \texttt{cicflowmeter}, porównanie cech z~CICIDS2017 & \studentB & Decyzja o~sposobie integracji modelu ML z~Wazuh\\
 Wybór i~przeniesienie reguł Sigma (brute force SSH, skanowanie portów) do formatu reguł Wazuh & \studentC & Reguły XML wdrożone na serwerze i~przetestowane\\
+Budowa panelu graficznego do wizualizacji alertów & Yuliia Lesyk & Działający panel graficzny do
+wizualizacji alertów\\
+Połączenie modelu ML i panelu z~systemem SIEM & Karolina Graf & Działający prototyp zintegrowanego systemu SIEM z~modelem ML\\
 Aktualizacja dokumentacji projektu (technologie, sekcja materiałów końcowych, wersja Pythona) & wszystkie & Dokument w~wersji 1.2\\
 \bottomrule
 \end{tabularx}
 
+
 \subsection{Wykorzystanie AI i materiałów zewnętrznych}
-\podpowiedz{Jeżeli AI miała istotny wpływ na prace z tego okresu, wskaż narzędzie, zadania, zakres zastosowania oraz sposób weryfikacji wyników. Rozróżnij wsparcie prac od rozwijania funkcji AI będących częścią projektu. Nie dołączaj pełnej historii rozmów ani wszystkich promptów. Możesz odwołać się do opisów zadań zamiast powtarzać informacje. Gdy nie korzystano z AI, wpisz tę informację.}
-\textbf{AI jako wsparcie prac:} W~zadaniach opisanych w~pkt~\ref{zadanie-b1}--\ref{zadanie-b3} korzystano z~asystenta Claude (Anthropic). Asystent pomagał w~rozpisaniu kolejnych kroków konfiguracji AWS i~Wazuh (grupy zabezpieczeń, pamięć wymiany, powiększenie dysku, instalacja agenta, scenariusz testu brute force), w~diagnozie błędów środowiska Python w~notatniku, w~zamazaniu danych wrażliwych na zrzutach ekranu oraz w~redakcji raportu. Każdy krok weryfikowano: sprawdzano status usług, wynik poleceń systemowych i~widok w~konsoli AWS, a~poprawność całej konfiguracji potwierdził test wykrywania ataku. \dopotw{czy pozostałe osoby korzystały z~narzędzi AI przy pisaniu kodu}\par
-\textbf{AI jako część projektu:} W~tym okresie wytrenowano pierwsze modele uczenia maszynowego (Random Forest, pkt~\ref{zadanie-rf-bin} i~\ref{zadanie-rf-multi}). Ich skuteczność zostanie oceniona w~kolejnym okresie.\par
-\podpowiedz{Wskaż nowe źródła, biblioteki, modele, dane, zasoby lub cudze fragmenty kodu wykorzystane w tym okresie oraz ich pochodzenie i warunki wykorzystania. W razie potrzeby dodaj wykaz źródeł z odnośnikami.}
+
+\textbf{AI jako wsparcie prac:}
+W trakcie realizacji zadań z pkt~\ref{zadanie-b1}--\ref{zadanie-b3} pomocniczo korzystano z~asystenta Claude, głównie przy rozwiązywaniu problemów konfiguracyjnych, redakcji dokumentacji oraz anonimizacji rysunków (zamazywaniu adresów IP i innych danych identyfikujących) przed ich umieszczeniem w raporcie. Wszystkie uzyskane wskazówki były każdorazowo weryfikowane na podstawie dokumentacji technicznej, wyników poleceń systemowych oraz testów działania środowiska. Dodatkowo przygotowane materiały poddawano ręcznej kontroli, aby upewnić się, że nie zawierają danych wrażliwych.
+
+\textbf{AI jako część projektu:}
+W tym okresie przygotowano pierwsze modele uczenia maszynowego
+Random Forest (pkt~\ref{zadanie-rf-bin} i~\ref{zadanie-rf-multi}).
+Ocena ich skuteczności została zaplanowana na kolejny okres.
+
 \textbf{Materiały zewnętrzne:}
+Podczas realizacji projektu wykorzystywano dokumentację
+techniczną, biblioteki programistyczne oraz publicznie dostępne
+zbiory danych:
+
 \begin{itemize}
-\item Wazuh 4.14.10 (manager, indexer, dashboard, agent): oprogramowanie open source na licencji GPLv2, \url{https://documentation.wazuh.com}. Wykorzystano wbudowane reguły detekcji 5710 i~5712.
-\item Zbiór CICIDS2017, Canadian Institute for Cybersecurity, University of New Brunswick, \url{https://www.unb.ca/cic/datasets/ids-2017.html}, pobrany z~kopii w~serwisie Kaggle (\texttt{mdalamintalukder/cicids2017}). Wykorzystanie zgodnie z~warunkami CIC wymaga cytowania pracy: I.~Sharafaldin, A.~H.~Lashkari, A.~A.~Ghorbani, \textit{Toward Generating a~New Intrusion Detection Dataset and Intrusion Traffic Characterization}, ICISSP 2018.
-\item Biblioteki Python: pandas, NumPy, scikit-learn (\texttt{RandomForestClassifier}, \texttt{StandardScaler}, \texttt{train\_test\_split}), matplotlib (licencje BSD), seaborn, joblib (BSD), kagglehub (Apache 2.0).
-\item Infrastruktura: Amazon EC2 (region eu-north-1), obraz Ubuntu Server 24.04 LTS (Canonical).
+    \item \textbf{Wazuh 4.14.10} -- platforma monitorowania
+    bezpieczeństwa wykorzystana do zbierania logów i wykrywania
+    incydentów. Korzystano z oficjalnej dokumentacji instalacji,
+    konfiguracji agenta i scenariuszy wykrywania ataków.
+    Licencja GPLv2.
+    \url{https://documentation.wazuh.com/}
+
+    \item \textbf{Amazon Web Services (AWS)} -- dokumentacja
+    Amazon EC2 dotycząca konfiguracji instancji, grup
+    zabezpieczeń oraz woluminów EBS.
+    \url{https://docs.aws.amazon.com/ec2/}
+
+    \item \textbf{Ubuntu Server 24.04 LTS} -- dokumentacja
+    systemu operacyjnego wykorzystywanego w~środowisku
+    testowym.
+    \url{https://documentation.ubuntu.com/server/}
+
+    \item \textbf{CICIDS2017} -- zbiór danych Canadian Institute
+    for Cybersecurity, University of New Brunswick, wykorzystany
+    do przygotowania modeli uczenia maszynowego.
+    Dane pobrano z~kopii dostępnej w serwisie Kaggle
+    (\texttt{mdalamintalukder/cicids2017}).
+    \url{https://www.unb.ca/cic/datasets/ids-2017.html}
+
+    \item \textbf{Biblioteki Python} -- pandas, NumPy,
+    scikit-learn, matplotlib, seaborn, joblib oraz kagglehub.
+    Wykorzystano je do przetwarzania danych, trenowania modeli,
+    analizy wyników i wizualizacji.
+    \url{https://scikit-learn.org/stable/}
+    \url{https://pandas.pydata.org/docs/}
+    \url{https://numpy.org/doc/}
+
+    \item \textbf{Publikacja naukowa dotycząca CICIDS2017:}
+    I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani,
+    \textit{Toward Generating a New Intrusion Detection Dataset
+    and Intrusion Traffic Characterization}, ICISSP 2018.
 \end{itemize}
 
 \subsection{Załączniki i aktualna wersja projektu}\label{sec:zalaczniki}
